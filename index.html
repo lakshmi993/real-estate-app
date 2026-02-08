@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real Estate App - Find Your Dream Home</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0f766e",
+              "primary-dark": "#0d9488",
+              accent: "#f59e0b",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <!-- Fallback styles when Tailwind/CDN fails to load -->
+    <style>
+      /* Core layout - prevents everything from breaking */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        background: #f9fafb;
+      }
+      /* Header - always visible, styled */
+      header {
+        background: white !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        padding: 0 1rem;
+      }
+      header nav {
+        max-width: 80rem;
+        margin: 0 auto;
+      }
+      header .flex {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        height: 4rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      header a {
+        text-decoration: none;
+        color: #4b5563;
+      }
+      header a:hover {
+        color: #0f766e;
+      }
+      header .text-primary,
+      header span {
+        color: #0f766e !important;
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+      header .hidden {
+        display: none !important;
+      }
+      @media (min-width: 768px) {
+        header [class*="md:flex"] {
+          display: flex !important;
+          gap: 2rem;
+        }
+        header [class*="md:hidden"] {
+          display: none !important;
+        }
+        #mobile-menu {
+          display: none !important;
+        }
+      }
+      @media (max-width: 767px) {
+        header [class*="md:flex"] {
+          display: none !important;
+        }
+        #mobile-menu.hidden {
+          display: none !important;
+        }
+        #mobile-menu:not(.hidden) {
+          display: block !important;
+          padding-bottom: 1rem;
+        }
+      }
+      /* CRITICAL: SVG size limits - prevents huge icons when Tailwind fails */
+      header svg {
+        width: 2rem !important;
+        height: 2rem !important;
+        max-width: 2rem !important;
+        max-height: 2rem !important;
+        flex-shrink: 0;
+        color: #0f766e;
+      }
+      section svg,
+      button svg {
+        width: 1.5rem !important;
+        height: 1.5rem !important;
+        max-width: 1.5rem !important;
+        max-height: 1.5rem !important;
+      }
+      .property-card svg {
+        width: 1rem !important;
+        height: 1rem !important;
+        max-width: 1rem !important;
+        max-height: 1rem !important;
+      }
+      /* Images - constrain size */
+      img {
+        max-width: 100% !important;
+        height: auto !important;
+        display: block;
+      }
+      #banner-slider {
+        height: 400px !important;
+        max-height: 600px !important;
+        position: relative;
+        overflow: hidden;
+      }
+      #banner-slider img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+      }
+      .relative {
+        position: relative;
+      }
+      .overflow-hidden {
+        overflow: hidden;
+      }
+      .banner-slide {
+        opacity: 0;
+        z-index: 0;
+        position: absolute;
+        inset: 0;
+      }
+      .banner-slide.active {
+        opacity: 1 !important;
+        z-index: 1;
+      }
+      #prev-btn,
+      #next-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.9);
+        padding: 0.5rem;
+        border-radius: 9999px;
+        border: none;
+        cursor: pointer;
+      }
+      #prev-btn {
+        left: 1rem;
+      }
+      #next-btn {
+        right: 1rem;
+      }
+      #carousel-dots {
+        position: absolute;
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.5rem;
+      }
+      .carousel-dot {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.6);
+        border: none;
+        cursor: pointer;
+      }
+      .carousel-dot.active {
+        background: white !important;
+        transform: scale(1.2);
+      }
+      /* Main content */
+      section {
+        padding: 2rem 1rem;
+        max-width: 80rem;
+        margin: 0 auto;
+      }
+      .grid {
+        display: grid;
+        gap: 2rem;
+      }
+      @media (min-width: 640px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1024px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .property-card {
+        background: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+      .property-card img {
+        height: 12rem;
+        object-fit: cover;
+      }
+      /* Footer - dark theme */
+      footer {
+        background: #111827 !important;
+        color: white !important;
+        margin-top: 4rem;
+        padding: 3rem 1rem;
+      }
+      footer > div {
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      footer .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      @media (min-width: 768px) {
+        footer .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      footer h4 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: white;
+      }
+      footer p,
+      footer li {
+        color: #9ca3af;
+        font-size: 0.875rem;
+      }
+      footer a {
+        color: #9ca3af !important;
+        text-decoration: none !important;
+      }
+      footer a:hover {
+        color: white !important;
+      }
+      footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      footer ul li {
+        margin-bottom: 0.5rem;
+      }
+      footer .border-t {
+        border-top: 1px solid #374151;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        text-align: center;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- ========== HEADER / NAVBAR ========== -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center gap-2">
+            <svg
+              class="w-8 h-8 text-primary flex-shrink-0"
+              width="32"
+              height="32"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+            <span class="text-2xl font-bold text-primary">RealEstate</span>
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="index.html"
+              class="text-primary font-semibold hover:text-primary-dark transition"
+              >Home</a
+            >
+            <a
+              href="#properties"
+              class="text-gray-600 hover:text-primary transition"
+              >Properties</a
+            >
+            <a
+              href="#contact"
+              class="text-gray-600 hover:text-primary transition"
+              >Contact</a
+            >
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden p-2 rounded-lg hover:bg-gray-100"
+            aria-label="Toggle menu"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4">
+          <a href="index.html" class="block py-2 text-primary font-semibold"
+            >Home</a
+          >
+          <a
+            href="#properties"
+            class="block py-2 text-gray-600 hover:text-primary"
+            >Properties</a
+          >
+          <a href="#contact" class="block py-2 text-gray-600 hover:text-primary"
+            >Contact</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <!-- ========== BANNER SLIDER / CAROUSEL ========== -->
+    <section class="relative overflow-hidden">
+      <div
+        id="banner-slider"
+        class="relative h-[400px] sm:h-[500px] lg:h-[600px]"
+      >
+        <!-- Slide 1 (active by default - visible before JS loads) -->
+        <div
+          class="banner-slide absolute inset-0 transition-opacity duration-500 active"
+          data-slide="0"
+        >
+          <img
+            src="assets/images/house1.jpg"
+            alt="Luxury Modern Villa"
+            class="w-full h-full object-cover"
+          />
+          <div
+            class="absolute inset-0 bg-black/40 flex items-center justify-center"
+          >
+            <div class="text-center text-white px-4">
+              <p class="text-lg sm:text-xl mb-2">📍 Beverly Hills, CA</p>
+              <p class="text-3xl sm:text-4xl lg:text-5xl font-bold">
+                $2,450,000
+              </p>
+              <p class="text-sm sm:text-base mt-2">Luxury Modern Villa</p>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div
+          class="banner-slide absolute inset-0 opacity-0 transition-opacity duration-500"
+          data-slide="1"
+        >
+          <img
+            src="assets/images/house2.jpg"
+            alt="Ocean View Penthouse"
+            class="w-full h-full object-cover"
+          />
+          <div
+            class="absolute inset-0 bg-black/40 flex items-center justify-center"
+          >
+            <div class="text-center text-white px-4">
+              <p class="text-lg sm:text-xl mb-2">📍 Malibu, CA</p>
+              <p class="text-3xl sm:text-4xl lg:text-5xl font-bold">
+                $1,890,000
+              </p>
+              <p class="text-sm sm:text-base mt-2">Ocean View Penthouse</p>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div
+          class="banner-slide absolute inset-0 opacity-0 transition-opacity duration-500"
+          data-slide="2"
+        >
+          <img
+            src="assets/images/house3.jpg"
+            alt="Suburban Family Home"
+            class="w-full h-full object-cover"
+          />
+          <div
+            class="absolute inset-0 bg-black/40 flex items-center justify-center"
+          >
+            <div class="text-center text-white px-4">
+              <p class="text-lg sm:text-xl mb-2">📍 Austin, TX</p>
+              <p class="text-3xl sm:text-4xl lg:text-5xl font-bold">$675,000</p>
+              <p class="text-sm sm:text-base mt-2">Suburban Family Home</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <button
+        id="prev-btn"
+        class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-lg transition"
+        aria-label="Previous slide"
+      >
+        <svg
+          class="w-6 h-6 text-gray-800"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+      </button>
+      <button
+        id="next-btn"
+        class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-lg transition"
+        aria-label="Next slide"
+      >
+        <svg
+          class="w-6 h-6 text-gray-800"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </button>
+
+      <!-- Dots Indicator -->
+      <div
+        id="carousel-dots"
+        class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2"
+      >
+        <button
+          class="carousel-dot active w-3 h-3 rounded-full bg-white/80 hover:bg-white transition"
+          data-slide="0"
+          aria-label="Go to slide 1"
+        ></button>
+        <button
+          class="carousel-dot w-3 h-3 rounded-full bg-white/80 hover:bg-white transition"
+          data-slide="1"
+          aria-label="Go to slide 2"
+        ></button>
+        <button
+          class="carousel-dot w-3 h-3 rounded-full bg-white/80 hover:bg-white transition"
+          data-slide="2"
+          aria-label="Go to slide 3"
+        ></button>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED PROPERTIES ========== -->
+    <section id="properties" class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <h2
+          class="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-4"
+        >
+          Featured Properties
+        </h2>
+        <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+          Discover our handpicked selection of premium properties for sale and
+          rent
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Property Card 1 -->
+          <article
+            class="property-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="assets/images/house1.jpg"
+                alt="Luxury Modern Villa"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              />
+              <span
+                class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium"
+                >For Sale</span
+              >
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                Luxury Modern Villa
+              </h3>
+              <p class="text-gray-500 flex items-center gap-1 mb-3">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                Beverly Hills, CA
+              </p>
+              <p class="text-2xl font-bold text-primary mb-4">$2,450,000</p>
+              <a
+                href="property-details.html?id=1"
+                class="block w-full text-center bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-4 rounded-lg transition"
+              >
+                View Details
+              </a>
+            </div>
+          </article>
+
+          <!-- Property Card 2 -->
+          <article
+            class="property-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="assets/images/house2.jpg"
+                alt="Ocean View Penthouse"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              />
+              <span
+                class="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-medium"
+                >For Sale</span
+              >
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                Ocean View Penthouse
+              </h3>
+              <p class="text-gray-500 flex items-center gap-1 mb-3">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                Malibu, CA
+              </p>
+              <p class="text-2xl font-bold text-primary mb-4">$1,890,000</p>
+              <a
+                href="property-details.html?id=2"
+                class="block w-full text-center bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-4 rounded-lg transition"
+              >
+                View Details
+              </a>
+            </div>
+          </article>
+
+          <!-- Property Card 3 -->
+          <article
+            class="property-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="assets/images/house3.jpg"
+                alt="Suburban Family Home"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              />
+              <span
+                class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium"
+                >For Sale</span
+              >
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                Suburban Family Home
+              </h3>
+              <p class="text-gray-500 flex items-center gap-1 mb-3">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                Austin, TX
+              </p>
+              <p class="text-2xl font-bold text-primary mb-4">$675,000</p>
+              <a
+                href="property-details.html?id=3"
+                class="block w-full text-center bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-4 rounded-lg transition"
+              >
+                View Details
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="contact" class="bg-gray-900 text-white mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- About -->
+          <div>
+            <h4 class="text-lg font-semibold mb-4">About Real Estate App</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Your trusted partner in finding the perfect home. We connect
+              buyers with dream properties and sellers with qualified buyers.
+            </p>
+          </div>
+          <!-- Quick Links -->
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="index.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#properties"
+                  class="text-gray-400 hover:text-white transition"
+                  >Properties</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-gray-400 hover:text-white transition"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a
+                  href="property-details.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >Property Details</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Contact Info -->
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Contact Information</h4>
+            <ul class="space-y-2 text-gray-400 text-sm">
+              <li>📞 +91 9949165250</li>
+              <li>✉️ puduchi@gmail.com</li>
+              <li>📍 Hyderabad , Telangana, India</li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm"
+        >
+          <p>&copy; 2025 Real Estate App. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

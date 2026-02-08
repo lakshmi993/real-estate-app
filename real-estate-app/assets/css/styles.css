@@ -1,0 +1,68 @@
+/**
+ * Real Estate App - Custom Styles
+ * Supplemental styles for Tailwind CSS
+ */
+
+/* ========== Banner Slider ========== */
+.banner-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.banner-slide {
+  z-index: 0;
+}
+
+/* Carousel dot active state */
+.carousel-dot.active {
+  background-color: white;
+  transform: scale(1.2);
+}
+
+.carousel-dot:not(.active) {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ========== Property Cards ========== */
+.property-card {
+  transition: transform 0.2s ease-in-out;
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ========== Mobile Menu ========== */
+#mobile-menu {
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* ========== Image Fallback ========== */
+/* Fallback for images that fail to load */
+img {
+  background-color: #e5e7eb;
+}
+
+/* ========== Smooth Scrolling ========== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ========== Focus States (Accessibility) ========== */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* ========== Print Styles ========== */
+@media print {
+  header,
+  footer,
+  button,
+  .carousel-dots,
+  #prev-btn,
+  #next-btn {
+    display: none !important;
+  }
+}

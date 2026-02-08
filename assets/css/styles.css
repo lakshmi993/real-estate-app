@@ -1,0 +1,373 @@
+/**
+ * Real Estate App - Complete Standalone Styles
+ * Works with or without Tailwind CSS
+ */
+
+/* ========== Reset & Base ========== */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f9fafb; color: #111827; line-height: 1.5; }
+
+/* ========== Header (all pages) ========== */
+header {
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 0 1rem;
+}
+header nav {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+header nav > div:first-of-type {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+header a {
+  text-decoration: none;
+  color: #4b5563;
+}
+header a:hover { color: #0f766e; }
+header .text-primary,
+header nav a span { color: #0f766e; font-weight: 700; font-size: 1.25rem; }
+
+/* Desktop nav */
+@media (min-width: 768px) {
+  header nav [class*="md:flex"] { display: flex; gap: 2rem; }
+  header nav [class*="md:hidden"] { display: none; }
+  #mobile-menu { display: none !important; }
+}
+@media (max-width: 767px) {
+  header nav [class*="md:flex"] { display: none; }
+  #mobile-menu.hidden { display: none !important; }
+  #mobile-menu:not(.hidden) { display: block; padding-bottom: 1rem; }
+}
+
+/* SVG constraints - CRITICAL: prevent huge icons */
+header svg {
+  width: 2rem;
+  height: 2rem;
+  max-width: 2rem;
+  max-height: 2rem;
+  flex-shrink: 0;
+  color: #0f766e;
+}
+header button svg { width: 1.5rem; height: 1.5rem; max-width: 1.5rem; max-height: 1.5rem; }
+
+/* ========== Footer (all pages) ========== */
+footer {
+  background: #111827;
+  color: white;
+  margin-top: 4rem;
+  padding: 3rem 1rem;
+}
+footer > div {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+footer .grid,
+footer > div > div:first-child {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  footer .grid,
+  footer > div > div:first-child { grid-template-columns: repeat(3, 1fr); }
+}
+footer h4 { font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem; color: white; }
+footer p, footer li { color: #9ca3af; font-size: 0.875rem; }
+footer a { color: #9ca3af; text-decoration: none; }
+footer a:hover { color: white; }
+footer ul { list-style: none; padding: 0; margin: 0; }
+footer ul li { margin-bottom: 0.5rem; }
+footer .border-t,
+footer > div > div:last-child {
+  border-top: 1px solid #374151;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* ========== Images ========== */
+img {
+  max-width: 100%;
+  display: block;
+  background-color: #e5e7eb;
+}
+
+/* ========== PROPERTY DETAILS PAGE ========== */
+/* Hero image - constrain size */
+section.relative { position: relative; overflow: hidden; }
+#property-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+@media (min-width: 640px) {
+  #property-image { height: 400px; }
+}
+@media (min-width: 1024px) {
+  #property-image { height: 500px; }
+}
+
+/* Main content */
+main {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+@media (min-width: 1024px) {
+  main { padding: 3rem 1.5rem; }
+}
+
+/* Property details grid */
+main .grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 1024px) {
+  main .grid { grid-template-columns: 2fr 1fr; gap: 2rem; }
+}
+
+/* Typography */
+h1 { font-size: 1.875rem; font-weight: 700; color: #111827; margin: 0 0 1rem; }
+@media (min-width: 640px) { h1 { font-size: 2.25rem; } }
+h2 { font-size: 1.25rem; font-weight: 600; color: #111827; margin: 0 0 1rem; }
+h3 { font-size: 1.125rem; font-weight: 600; color: #111827; margin: 0 0 1rem; }
+
+/* Property price & location */
+#property-price { font-size: 1.875rem; font-weight: 700; color: #0f766e; margin: 0; }
+#property-location { color: #4b5563; margin: 0; display: flex; align-items: center; gap: 0.5rem; }
+main svg { width: 1.25rem; height: 1.25rem; max-width: 1.25rem; max-height: 1.25rem; color: #4b5563; }
+
+/* Property features grid */
+#property-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+@media (min-width: 640px) {
+  #property-features { grid-template-columns: repeat(4, 1fr); }
+}
+#property-features > div {
+  background: white;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+#property-features p:first-child { font-size: 1.5rem; font-weight: 700; color: #0f766e; margin: 0 0 0.25rem; }
+#property-features p:last-child { font-size: 0.875rem; color: #4b5563; margin: 0; }
+
+/* Description card */
+main .bg-white.rounded-xl {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+#property-description { color: #4b5563; line-height: 1.6; margin: 0; }
+
+/* Contact card */
+main [class*="col-span-1"] > div {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+main button#contact-agent-btn,
+main .bg-primary {
+  background: #0f766e;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+main button#contact-agent-btn:hover,
+main .bg-primary:hover { background: #0d9488; }
+main .border-t { border-top: 1px solid #e5e7eb; margin-top: 1.5rem; padding-top: 1.5rem; }
+main .border-t p { margin: 0.25rem 0; font-size: 0.875rem; color: #4b5563; }
+
+/* ========== INDEX PAGE ========== */
+/* Banner slider */
+.relative.overflow-hidden { position: relative; overflow: hidden; }
+#banner-slider {
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 640px) { #banner-slider { height: 500px; } }
+@media (min-width: 1024px) { #banner-slider { height: 600px; } }
+#banner-slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Banner slides */
+.banner-slide {
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.banner-slide.active {
+  opacity: 1;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* Carousel controls */
+#prev-btn, #next-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.9);
+  padding: 0.5rem;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+#prev-btn { left: 1rem; }
+#next-btn { right: 1rem; }
+#prev-btn svg, #next-btn svg { width: 1.5rem; height: 1.5rem; color: #1f2937; }
+
+/* Carousel dots */
+#carousel-dots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+}
+.carousel-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  border: none;
+  cursor: pointer;
+}
+.carousel-dot.active {
+  background: white;
+  transform: scale(1.2);
+}
+
+/* Featured properties section */
+#properties {
+  padding: 4rem 1rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+#properties h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 1rem;
+}
+@media (min-width: 640px) { #properties h2 { font-size: 2.25rem; } }
+#properties > div > p:first-of-type {
+  color: #4b5563;
+  text-align: center;
+  margin: 0 0 3rem;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Property cards grid */
+#properties .grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 640px) {
+  #properties .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  #properties .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.property-card {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+.property-card:hover {
+  box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+.property-card > div:first-child {
+  position: relative;
+  height: 12rem;
+  overflow: hidden;
+}
+.property-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.property-card .relative,
+.property-card > div:first-child {
+  height: 12rem;
+}
+.property-card span.absolute {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #0f766e;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.property-card .bg-accent { background: #f59e0b; }
+.property-card > div:last-child { padding: 1.5rem; }
+.property-card h3 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+.property-card p { color: #6b7280; margin: 0 0 0.75rem; font-size: 0.875rem; }
+.property-card p.text-2xl { font-size: 1.5rem; font-weight: 700; color: #0f766e; margin-bottom: 1rem; }
+.property-card a.block {
+  display: block;
+  text-align: center;
+  background: #0f766e;
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+.property-card a.block:hover { background: #0d9488; }
+.property-card svg { width: 1rem; height: 1rem; max-width: 1rem; max-height: 1rem; }
+
+/* ========== Smooth Scrolling ========== */
+html { scroll-behavior: smooth; }
+
+/* ========== Focus States (Accessibility) ========== */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* ========== Print ========== */
+@media print {
+  header, footer, button, .carousel-dot, #prev-btn, #next-btn { display: none !important; }
+}

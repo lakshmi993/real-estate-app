@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details - Real Estate App</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f766e',
+                        'primary-dark': '#0d9488',
+                        accent: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <!-- Fallback styles when Tailwind/CDN fails to load -->
+    <style>
+      /* Header - ensure proper layout and no duplication */
+      header { background: white !important; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); position: sticky; top: 0; z-index: 50; }
+      header nav { max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
+      header .flex { display: flex !important; justify-content: space-between; align-items: center; height: 4rem; }
+      header nav a { text-decoration: none; color: #4b5563; }
+      header nav a:hover { color: #0f766e; }
+      header .text-primary { color: #0f766e !important; }
+      /* Desktop (768px+): hide mobile menu always - fixes duplication */
+      @media (min-width: 768px) {
+        #mobile-menu { display: none !important; }
+      }
+      /* Mobile: mobile menu toggles via .hidden class */
+      @media (max-width: 767px) {
+        #mobile-menu { padding-bottom: 1rem; }
+        #mobile-menu.hidden { display: none !important; }
+      }
+      /* Hero image - full width */
+      .relative img { object-fit: cover; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- ========== HEADER / NAVBAR ========== -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="flex items-center gap-2">
+                    <svg class="w-8 h-8 text-primary flex-shrink-0" width="32" height="32" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    <span class="text-2xl font-bold text-primary">RealEstate</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-primary transition">Home</a>
+                    <a href="index.html#properties" class="text-gray-600 hover:text-primary transition">Properties</a>
+                    <a href="index.html#contact" class="text-gray-600 hover:text-primary transition">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="Toggle menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="index.html" class="block py-2 text-gray-600 hover:text-primary">Home</a>
+                <a href="index.html#properties" class="block py-2 text-gray-600 hover:text-primary">Properties</a>
+                <a href="index.html#contact" class="block py-2 text-gray-600 hover:text-primary">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== HERO / PROPERTY IMAGE ========== -->
+    <section class="relative">
+        <div class="w-full overflow-hidden">
+            <img id="property-image" src="assets/images/house1.jpg" alt="Property" class="w-full h-[300px] sm:h-[400px] lg:h-[500px] object-cover" style="max-width:100%;object-fit:cover;">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none"></div>
+    </section>
+
+    <!-- ========== PROPERTY DETAILS CONTENT ========== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 -mt-0">
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column - Main Info -->
+            <div class="lg:col-span-2">
+                <h1 id="property-title" class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Luxury Modern Villa</h1>
+                <div class="flex flex-wrap items-center gap-4 mb-6">
+                    <p id="property-price" class="text-3xl font-bold text-primary">$2,450,000</p>
+                    <p id="property-location" class="text-gray-600 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        Beverly Hills, CA
+                    </p>
+                </div>
+
+                <!-- Property Features -->
+                <div id="property-features" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white rounded-lg p-4 shadow-md text-center">
+                        <p class="text-2xl font-bold text-primary">5</p>
+                        <p class="text-sm text-gray-600">Bedrooms</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md text-center">
+                        <p class="text-2xl font-bold text-primary">4</p>
+                        <p class="text-sm text-gray-600">Bathrooms</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md text-center">
+                        <p class="text-2xl font-bold text-primary">4,200</p>
+                        <p class="text-sm text-gray-600">Sq Ft</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md text-center">
+                        <p class="text-2xl font-bold text-primary">2</p>
+                        <p class="text-sm text-gray-600">Parking</p>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="bg-white rounded-xl p-6 shadow-md">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-4">Description</h2>
+                    <p id="property-description" class="text-gray-600 leading-relaxed">
+                        This stunning luxury villa offers an unparalleled living experience with its modern design and premium finishes. 
+                        Nestled in the heart of Beverly Hills, this property features an open floor plan with floor-to-ceiling windows 
+                        that flood the space with natural light. The gourmet kitchen includes top-of-the-line appliances and custom 
+                        cabinetry. The master suite boasts a spa-like bathroom and private terrace. Outdoor living is redefined with 
+                        a resort-style pool, outdoor kitchen, and beautifully landscaped gardens. Perfect for discerning buyers seeking 
+                        elegance and sophistication.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column - Contact Card -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl p-6 shadow-lg sticky top-24">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Interested in this property?</h3>
+                    <p class="text-gray-600 text-sm mb-6">Contact our agent to schedule a viewing or get more information.</p>
+                    <button id="contact-agent-btn" class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 rounded-lg transition text-center">
+                        Contact Agent
+                    </button>
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <p class="text-sm text-gray-600">Agent: Sarah Johnson</p>
+                        <p class="text-sm text-gray-600">📞 +1 (555) 987-6543</p>
+                        <p class="text-sm text-gray-600">✉️ sarah@realestateapp.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">About Real Estate App</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Your trusted partner in finding the perfect home. We connect buyers with dream properties and sellers with qualified buyers.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="index.html#properties" class="text-gray-400 hover:text-white transition">Properties</a></li>
+                        <li><a href="index.html#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                        <li><a href="property-details.html" class="text-gray-400 hover:text-white transition">Property Details</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Information</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>✉️ info@realestateapp.com</li>
+                        <li>📍 123 Main Street, Suite 100</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 Real Estate App. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/property-details.js"></script>
+</body>
+</html>
